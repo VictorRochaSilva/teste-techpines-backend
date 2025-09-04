@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: top5_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: top5_tiao_carreiro
+      POSTGRES_USER: top5_user
+      POSTGRES_PASSWORD: top5_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - top5_network
+
+  # Laravel Backend
+  laravel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: top5_laravel
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - ./storage:/var/www/html/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=top5_tiao_carreiro
+      - DB_USERNAME=top5_user
+      - DB_PASSWORD=top5_password
+      - APP_KEY=base64:your-app-key-here
+      - SANCTUM_STATEFUL_DOMAINS=localhost:3000
+    networks:
+      - top5_network
+
+volumes:
+  postgres_data:
+
+networks:
+  top5_network:
+    driver: bridge
