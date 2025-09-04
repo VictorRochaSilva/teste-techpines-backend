@@ -124,6 +124,34 @@ curl -X POST http://localhost:8000/api/auth/login \
 - Use as credenciais acima
 - Será redirecionado para o painel administrativo
 
+## 🧪 Testes
+
+### **Rodar todos os testes:**
+```bash
+php artisan test
+```
+
+### **Rodar apenas testes unitários:**
+```bash
+php artisan test --testsuite=Unit
+```
+
+### **Rodar apenas testes de feature:**
+```bash
+php artisan test --testsuite=Feature
+```
+
+### **Rodar com cobertura de código:**
+```bash
+php artisan test --coverage
+```
+
+### **Testes disponíveis:**
+- **YouTubeServiceTest** - Testa extração de video ID do YouTube
+- **FormValidationTest** - Testa validação de URLs, emails e senhas
+- **SongApiTest** - Testa endpoints da API de músicas
+- **AuthApiTest** - Testa endpoints de autenticação
+
 ## 📚 Endpoints que criei
 
 ### **Base URL:** `http://localhost:8000/api`
